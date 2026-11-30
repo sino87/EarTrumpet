@@ -1,0 +1,9 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Target Name="GenerateReviewVersion" BeforeTargets="BeforeCompile" Condition="'$(_TargetAssemblyProjectName)' == ''">
+    <WriteLinesToFile File="$(IntermediateOutputPath)ReviewVersion.g.cs" Overwrite="true"
+      Lines="[assembly: System.Reflection.AssemblyVersion(&quot;$(ChannelVersion)&quot;)];[assembly: System.Reflection.AssemblyFileVersion(&quot;$(ChannelVersion)&quot;)];[assembly: System.Reflection.AssemblyInformationalVersion(&quot;$(ChannelVersion)&quot;)]" />
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)ReviewVersion.g.cs" />
+    </ItemGroup>
+  </Target>
+</Project>

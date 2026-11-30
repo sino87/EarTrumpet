@@ -7,7 +7,7 @@ The fork adds a configurable action that lets you middle-click a running app ico
 ![EarTrumpet Screenshot](./Graphics/1.gif)
 
 ## Download
-You can download at [Release page](https://github.com/tatsuya087/EarTrumpet/releases)
+You can download at [Release page](https://github.com/sino87/EarTrumpet/releases)
 
 ## Configuration
 
@@ -19,20 +19,14 @@ Launch `EarTrumpet.exe`
 
 The option is off by default to avoid changing standard taskbar behavior unless explicitly enabled.
 
-## What This Fork Adds
+Middle-click an identified running app on the main or secondary taskbar to mute or unmute its audio across all output devices. If some outputs are muted and others are not, the next click mutes them all.
 
-* Middle-click any running app icon on the taskbar to mute or unmute that app
-* New setting: `Middle-click on a taskbar app icon to toggle mute`
-* Setting is disabled by default
-* Default taskbar "open new instance" behavior is suppressed when the mute action is handled
-* Windows 11 support for taskbar app detection via UI Automation fallback search
+Handled clicks suppress the taskbar's "open new instance" action, including when the app has no audio session. Pinned apps without open windows retain their normal behavior. Buttons whose app cannot be identified are not handled.
 
 ## Supported Operating Systems
 
 * Windows 10 1803 or later
 * Windows 11
-
-Windows 11 required additional taskbar detection handling in this fork because the taskbar button UI differs from Windows 10.
 
 ## Building
 

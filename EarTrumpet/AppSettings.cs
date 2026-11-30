@@ -15,6 +15,7 @@ namespace EarTrumpet
         public event Action SettingsHotkeyTyped;
         public event Action AbsoluteVolumeUpHotkeyTyped;
         public event Action AbsoluteVolumeDownHotkeyTyped;
+        public event Action<bool> UseTaskbarMiddleClickMuteChanged;
 
         private ISettingsBag _settings = StorageFactory.GetSettings();
 
@@ -148,7 +149,11 @@ namespace EarTrumpet
         public bool UseTaskbarMiddleClickMute
         {
             get => _settings.Get("UseTaskbarMiddleClickMute", false);
-            set => _settings.Set("UseTaskbarMiddleClickMute", value);
+            set
+            {
+                _settings.Set("UseTaskbarMiddleClickMute", value);
+                UseTaskbarMiddleClickMuteChanged?.Invoke(value);
+            }
         }
 
         public bool HasShownFirstRun

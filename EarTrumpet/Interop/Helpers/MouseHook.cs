@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Windows.Forms;
 using System.Runtime.InteropServices;
 
@@ -46,6 +47,10 @@ namespace EarTrumpet.Interop.Helpers
             {
                 _hProc = new User32.HookProc(MouseHookProc);
                 _hHook = User32.SetWindowsHookEx(WH_MOUSE_LL, _hProc, IntPtr.Zero, 0);
+                if (_hHook == 0)
+                {
+                    throw new Win32Exception(Marshal.GetLastWin32Error());
+                }
                 _hookIsSet = true;
             }
         }

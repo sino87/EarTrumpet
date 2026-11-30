@@ -195,6 +195,8 @@
     <Compile Include="Extensions\FrameworkElementExtensions.cs" />
     <Compile Include="Extensions\ListExtensions.cs" />
     <Compile Include="Extensions\TaskbarMiddleClickMuteService.cs" />
+    <Compile Include="Extensions\TaskbarMuteTarget.cs" />
+    <Compile Include="Interop\Helpers\TaskbarButtonMonitor.cs" />
     <Compile Include="Features.cs" />
     <Compile Include="Interop\Helpers\AudioPolicyConfigFactoryImplFor21H2.cs" />
     <Compile Include="Interop\Helpers\AudioPolicyConfigFactoryImplForDownlevel.cs" />

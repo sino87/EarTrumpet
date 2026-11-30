@@ -14,7 +14,8 @@ namespace EarTrumpet.Interop
     {
         void _();
         void __();
-        void ___();
+        void GetAppIDForWindow(IntPtr window, [MarshalAs(UnmanagedType.LPWStr)] out string appId,
+            IntPtr pinningPrevented, IntPtr explicitAppId, IntPtr embeddedShortcutValid);
         void GetAppIDForProcess(uint processId, [MarshalAs(UnmanagedType.LPWStr)] out string appId, out IntPtr _, out IntPtr __, out IntPtr ____);
     }
 }

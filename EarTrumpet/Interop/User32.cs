@@ -375,7 +375,7 @@ namespace EarTrumpet.Interop
 
         public delegate int HookProc(int nCode, IntPtr wParam, IntPtr lParam);
 
-        [DllImport("user32.dll", PreserveSig = true)]
+        [DllImport("user32.dll", PreserveSig = true, SetLastError = true)]
         public static extern int SetWindowsHookEx(
             int idHook,
             HookProc lpfn,
